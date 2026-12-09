@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: typecheck + tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: false
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: mymindstorm/setup-emsdk@v14
+      - uses: seanmiddleditch/gha-setup-ninja@v5
+      - name: Install JS dependencies
+        run: bun install --ignore-scripts
+      - name: Build WASM backend
+        run: bun run build:wasm
+      - name: Typecheck
+        run: bun check
+      - name: Unit + local tests
+        run: bun test test/http-parse.test.ts test/extract.test.ts test/fetch-local.test.ts
+      - name: Build bundle
+        run: bun run build

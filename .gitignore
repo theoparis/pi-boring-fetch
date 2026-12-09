@@ -1,0 +1,7 @@
+node_modules/
+dist/
+build-wasm/
+wasm/bfcore.mjs
+wasm/bfcore.wasm
+*.log
+.DS_Store

@@ -1,0 +1,81 @@
+{
+  "name": "pi-boring-fetch",
+  "version": "0.1.0",
+  "description": "Smart web_fetch for Pi with a BoringSSL (Chrome-flavored) TLS stack",
+  "keywords": [
+    "boringssl",
+    "defuddle",
+    "pi",
+    "pi-coding-agent",
+    "pi-extension",
+    "pi-package",
+    "smart-fetch",
+    "tls-fingerprinting",
+    "web-fetch"
+  ],
+  "homepage": "https://github.com/theoparis/pi-boring-fetch#readme",
+  "bugs": {
+    "url": "https://github.com/theoparis/pi-boring-fetch/issues"
+  },
+  "license": "MIT",
+  "author": "pi-boring-fetch contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theoparis/pi-boring-fetch.git"
+  },
+  "files": [
+    "dist/",
+    "wasm/",
+    "README.md",
+    "LICENSE",
+    "LICENSE-BORINGSSL"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "bun build.ts",
+    "build:wasm": "bun scripts/build-wasm.mjs",
+    "build:all": "bun scripts/build-wasm.mjs && bun run build",
+    "test": "bun test test/",
+    "check": "bun check && bun test test/",
+    "prepack": "bun scripts/prepack.mjs",
+    "pack:dry-run": "bun run build && bun scripts/prepack.mjs --check-only && bun pm pack --dry-run"
+  },
+  "dependencies": {
+    "defuddle": "^0.19.13",
+    "linkedom": "^0.18.15",
+    "typebox": "^1.4.8"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.8.0",
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@earendil-works/pi-tui": "1.8.0",
+    "bun-types": "^1.4.5",
+    "oxfmt": "^0.82.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "engines": {
+    "bun": ">=1.3.0",
+    "node": ">=22.19.0"
+  },
+  "pi": {
+    "extensions": [
+      "./dist/index.js"
+    ]
+  }
+}
