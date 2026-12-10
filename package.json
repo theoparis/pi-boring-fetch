@@ -55,7 +55,7 @@
   "dependencies": {
     "defuddle": "^0.19.13",
     "linkedom": "^0.18.15",
-    "typebox": "^1.4.8"
+    "typebox": "^1.4.9"
   },
   "devDependencies": {
     "@earendil-works/pi-ai": "1.8.0",
