@@ -28,7 +28,7 @@ permissions:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      - uses: mymindstorm/setup-emsdk@v14
+      - uses: mymindstorm/setup-emsdk@v16
       - uses: seanmiddleditch/gha-setup-ninja@v5
       - run: bun install --ignore-scripts
       - name: Build WASM backend
