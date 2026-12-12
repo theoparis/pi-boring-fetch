@@ -7,6 +7,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { fetchRaw, H2FallbackError, type HeaderMap } from "./http.js";
+import { parseAnubisChallenge, solveAnubis } from "./anubis.js";
 import { renderDocument } from "./render.js";
 import { extractHtml, findAlternateLinks, findMetaRefresh, type ExtractedPage } from "./extract.js";
 
@@ -205,6 +206,28 @@ export async function smartFetch(
   const contentType = headerValue(fetched.headers, "content-type");
   const htmlText = fetched.body.toString("utf8");
   const isHtml = /html/i.test(contentType) || /^\s*(<!doctype|<html)/i.test(htmlText);
+
+  // Anubis proof-of-work interstitial (e.g. lore.kernel.org): solve the
+  // challenge natively and re-fetch with the access cookie.
+  if (isHtml && htmlText.includes(".within.website/")) {
+    const challenge = parseAnubisChallenge(htmlText, fetched.headers);
+    if (challenge) {
+      try {
+        const solution = await solveAnubis(challenge, url.href, {
+          timeoutMs: opts.timeoutMs,
+          headers: opts.headers,
+          proxy: resolveProxy(opts.proxy),
+        });
+        fetched = await fetchWithRedirects(url, {
+          ...opts,
+          headers: { ...opts.headers, cookie: solution.cookieHeader },
+        });
+        // Fall through with the now-unlocked content.
+      } catch {
+        /* solver failure: return the challenge page as before */
+      }
+    }
+  }
   let extracted: ExtractedPage | null = null;
   let alternateUsed: string | undefined;
 

@@ -54,6 +54,10 @@ Pages that only build their DOM in the browser are rendered in-process before ex
 
 In auto mode rendering is best-effort: failures fall back to the static DOM. The document fetch itself still goes through the BoringSSL stack.
 
+### Anubis proof-of-work bypass
+
+Pages protected by [Anubis](https://github.com/TecharoHQ/anubis) bot checks (e.g. lore.kernel.org) are solved natively instead of stalling on the interstitial: the challenge JSON embedded in the page is parsed, the same WASM proof-of-work module the site ships is executed locally (`hashx`, `sha256`, …), and the result is redeemed against `pass-challenge`. The access cookie returned by the challenge is carried on a re-fetch of the original URL, so content comes back transparently. If solving fails, the challenge page itself is returned as before.
+
 ## Settings
 
 In `~/.pi/agent/settings.json` or `.pi/settings.json` (project wins). `boringFetch*` keys; `smartFetch*`/`webFetch*` aliases accepted.
