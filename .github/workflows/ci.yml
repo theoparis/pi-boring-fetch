@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22.23.5
       - uses: mymindstorm/setup-emsdk@v16
-      - uses: seanmiddleditch/gha-setup-ninja@v5
+      - uses: seanmiddleditch/gha-setup-ninja@v6
       - name: Install JS dependencies
         run: bun install --ignore-scripts
       - name: Build WASM backend
